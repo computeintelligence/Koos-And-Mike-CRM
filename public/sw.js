@@ -4,8 +4,9 @@ self.addEventListener('push', function(event) {
   const title = data.title || 'New Lead!';
   const options = {
     body: data.body || 'A new lead has been received.',
-    icon: 'https://xiqwiiwyjuwrfdezvnoi.supabase.co/storage/v1/object/public/app-assets/km-logo.png',
-    badge: 'https://xiqwiiwyjuwrfdezvnoi.supabase.co/storage/v1/object/public/app-assets/km-logo.png',
+    // Served from the app itself so no project URL has to be baked in here.
+    icon: '/km-logo.png',
+    badge: '/km-logo.png',
     vibrate: [200, 100, 200, 100, 200],
     tag: 'new-lead',
     renotify: true,
