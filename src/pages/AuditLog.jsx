@@ -31,8 +31,6 @@ const TABLE_LABELS = {
   social_posts: "Social post",
   social_integrations: "Social integration",
   social_analytics: "Social analytics",
-  push_subscriptions: "Push subscription",
-  notifications: "Notification",
   profiles: "User profile",
 };
 
@@ -118,6 +116,12 @@ export default function AuditLog() {
         const { rows, count } = await api.entities.AuditLog.search({
           term,
           match: { action: action === "all" ? undefined : action, table_name: table === "all" ? undefined : table },
+          // Only actions taken by a signed-in person; rows written by the
+          // database triggers and edge functions have no actor. Notifications
+          // and device subscriptions are created by the app itself, so they are
+          // bookkeeping rather than something a person did.
+          notNull: ["actor_id"],
+          exclude: { table_name: ["notifications", "push_subscriptions"] },
           sort: "-created_at",
           limit: PAGE_SIZE,
           skip: (page - 1) * PAGE_SIZE,
@@ -273,7 +277,7 @@ export default function AuditLog() {
         ) : entries.length === 0 ? (
           <EmptyState
             icon={<History style={{ width: 22, height: 22 }} />}
-            message={term || action !== "all" || table !== "all" ? "No actions match these filters." : "No actions logged yet."}
+            message={term || action !== "all" || table !== "all" ? "No actions match these filters." : "No user actions logged yet."}
           />
         ) : (
           <div className="km-table-wrap">

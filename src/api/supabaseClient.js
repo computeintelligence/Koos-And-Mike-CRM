@@ -88,11 +88,18 @@ const entity = (table) => ({
   },
   // Paged list with equality filters plus one free-text term, and the total
   // number of matching rows so a paginated table can show its page count.
-  async search({ term, match = {}, sort, limit = 50, skip = 0 } = {}) {
+  async search({ term, match = {}, notNull = [], exclude = {}, sort, limit = 50, skip = 0 } = {}) {
     let q = supabase.from(table).select('*', { count: 'exact' });
     for (const [key, value] of Object.entries(match || {})) {
       if (value === undefined || value === null || value === '') continue;
       q = q.eq(key, value);
+    }
+    for (const column of notNull) {
+      q = q.not(column, 'is', null);
+    }
+    for (const [key, values] of Object.entries(exclude || {})) {
+      if (!values?.length) continue;
+      q = q.not(key, 'in', `(${values.map((value) => `"${value}"`).join(',')})`);
     }
     const safe = (term || '').replace(/[(),]/g, ' ').trim();
     if (safe) {
