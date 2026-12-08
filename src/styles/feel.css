@@ -1,0 +1,42 @@
+/* ===== Interaction feel =====
+   Taps answer instantly, presses are tactile, and every screen settles in with
+   the same short ease. Styling only — no layout or behaviour changes. */
+
+html { -webkit-tap-highlight-color: transparent; }
+
+.km-app button,
+.km-app a,
+.km-app [role="button"] { touch-action: manipulation; }
+
+/* Press feedback. `scale` is used instead of `transform` so buttons that are
+   already transformed (the dock's raised pill) stay put. */
+.km-app button:not(:disabled):active,
+.km-app a.km-pill:active,
+.km-app a.km-tile:active,
+.km-app .km-chip:active,
+.km-app .km-nav-item:active,
+.km-app .km-icon-btn:active,
+.km-app .km-mnav-tab:active {
+  scale: .97;
+}
+
+.km-app .km-table tbody tr.lead-row:active,
+.km-app .km-list-row:active { background: rgba(255,157,0,.10); }
+
+/* Fields glow while focused rather than only outlining */
+.km-app input:focus-visible,
+.km-app select:focus-visible,
+.km-app textarea:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255,157,0,.16);
+}
+
+/* Scroll surfaces keep momentum and never bleed into the page behind */
+.km-content,
+.km-mnav-sheet,
+.km-mnav-groups { -webkit-overflow-scrolling: touch; }
+.km-mnav-sheet { overscroll-behavior: contain; }
+
+/* Every route settles in, phone and desktop alike */
+@media (prefers-reduced-motion: no-preference) {
+  [data-page-content] { animation: kmPageFade .2s cubic-bezier(.32,.72,0,1); }
+}

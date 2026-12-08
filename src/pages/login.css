@@ -1,0 +1,546 @@
+/* ============================================================
+   Admin sign-in — split hero + password card.
+   Colours come from the app theme tokens so light and dark mode
+   both work; the hero photo stays dark with its own scrim.
+   ============================================================ */
+
+.km-signin {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  background: var(--app-canvas);
+  color: var(--ink);
+}
+
+/* ---------- Hero ---------- */
+.km-signin-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 56px);
+  color: #fff;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(240, 164, 0, 0.30), transparent 42%),
+    radial-gradient(circle at 84% 82%, rgba(240, 164, 0, 0.16), transparent 46%),
+    linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 58%, #171204 100%);
+}
+
+.km-signin-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  z-index: -2;
+}
+
+.km-signin-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.74) 0%, rgba(8, 8, 8, 0.26) 34%, rgba(8, 8, 8, 0.62) 70%, rgba(8, 8, 8, 0.94) 100%),
+    linear-gradient(90deg, rgba(8, 8, 8, 0.6), transparent 68%);
+}
+
+.km-signin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.km-signin-logo {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+}
+
+.km-signin-brandtext b {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+.km-signin-brandtext small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.km-signin-hero-copy {
+  max-width: 540px;
+  margin: auto 0;
+  padding: 24px 0;
+}
+
+.km-signin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.km-signin-eyebrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.km-signin-hero h1 {
+  margin: 18px 0 0;
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -2px;
+  font-weight: 750;
+}
+
+.km-signin-hero h1 em {
+  font-style: normal;
+  color: var(--gold-light);
+}
+
+.km-signin-hero-copy p {
+  margin: 18px 0 0;
+  max-width: 42ch;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.km-signin-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.km-signin-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.km-signin-points svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--gold-light);
+}
+
+.km-signin-hero-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.km-signin-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(16, 16, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.km-signin-feature-tag {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #1a1300;
+  background: linear-gradient(140deg, var(--gold-light), var(--gold));
+}
+
+.km-signin-feature-copy {
+  min-width: 0;
+}
+
+.km-signin-feature-copy b {
+  display: block;
+  max-width: 34ch;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.km-signin-feature-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.km-signin-feature-price {
+  flex-shrink: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.km-signin-loc {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Password panel ---------- */
+.km-signin-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 72px;
+}
+
+.km-signin-panel-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.km-signin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  font-size: 12.5px;
+  color: var(--mut);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.km-signin-back:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.km-signin-back svg {
+  width: 14px;
+  height: 14px;
+}
+
+.km-signin-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: 26px;
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
+  box-shadow: var(--shadow);
+}
+
+.km-signin-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.km-signin-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -30% -60% -30%;
+  height: 190px;
+  background: radial-gradient(ellipse, rgba(240, 164, 0, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.km-signin-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.km-signin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 164, 0, 0.28);
+  background: rgba(240, 164, 0, 0.12);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+[data-theme="light"] .km-signin-badge {
+  color: var(--gold-deep);
+}
+
+.km-signin-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.km-signin-card h2 {
+  margin: 18px 0 8px;
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+
+.km-signin-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--mut);
+}
+
+.km-signin-form {
+  margin-top: 26px;
+}
+
+.km-signin-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.km-signin-field {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--kb-border);
+  background: rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+[data-theme="light"] .km-signin-field {
+  background: #fff;
+  border-color: rgba(23, 19, 10, 0.14);
+}
+
+.km-signin-field:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(240, 164, 0, 0.14);
+}
+
+.km-signin-field-icon {
+  width: 17px;
+  height: 17px;
+  margin-left: 16px;
+  flex-shrink: 0;
+  color: var(--mut);
+}
+
+.km-signin-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 11px;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--ink);
+  font: 500 14px 'Inter', system-ui, sans-serif;
+}
+
+.km-signin-field input::placeholder {
+  color: var(--faint);
+}
+
+.km-signin-eye {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 7px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--mut);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.km-signin-eye:hover {
+  color: var(--gold);
+  background: rgba(240, 164, 0, 0.1);
+}
+
+.km-signin-eye svg {
+  width: 17px;
+  height: 17px;
+}
+
+.km-signin-error {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #ef4444;
+}
+
+.km-signin-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 52px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font: 700 14px 'Inter', system-ui, sans-serif;
+  color: #1a1300;
+  background: linear-gradient(140deg, var(--gold-light), var(--gold-deep));
+  box-shadow: 0 14px 30px rgba(240, 164, 0, 0.28);
+  transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+}
+
+.km-signin-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 38px rgba(240, 164, 0, 0.36);
+  filter: saturate(1.05);
+}
+
+.km-signin-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.km-signin-submit svg {
+  width: 16px;
+  height: 16px;
+}
+
+.km-signin-note {
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--faint);
+}
+
+.km-signin-foot {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  color: var(--faint);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .km-signin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .km-signin-hero {
+    min-height: 0;
+    gap: 18px;
+    padding: 24px 22px 26px;
+  }
+
+  .km-signin-photo {
+    object-position: center 55%;
+  }
+
+  .km-signin-scrim {
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.34) 38%, rgba(8, 8, 8, 0.9) 100%);
+  }
+
+  .km-signin-hero-copy {
+    margin: 4px 0 0;
+    padding: 0;
+  }
+
+  .km-signin-hero h1 {
+    font-size: clamp(28px, 7.4vw, 38px);
+    letter-spacing: -1.2px;
+  }
+
+  .km-signin-hero-copy p {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .km-signin-points {
+    gap: 8px 14px;
+    margin-top: 16px;
+  }
+
+  .km-signin-points li {
+    font-size: 11px;
+  }
+
+  .km-signin-hero-foot {
+    margin-top: 4px;
+    align-items: center;
+  }
+
+  .km-signin-feature {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .km-signin-feature-copy b {
+    max-width: 24ch;
+    font-size: 12px;
+  }
+
+  .km-signin-feature-tag,
+  .km-signin-loc {
+    display: none;
+  }
+
+  .km-signin-panel {
+    padding: 14px 18px 40px;
+  }
+
+  .km-signin-card {
+    margin: 14px auto 0;
+    padding: 26px 22px;
+    border-radius: 22px;
+  }
+
+  /* 16px stops iOS Safari zooming the page when the password field is tapped */
+  .km-signin-field input {
+    font-size: 16px;
+  }
+
+  .km-signin-foot {
+    margin-top: 18px;
+    padding-bottom: 30px;
+  }
+}
