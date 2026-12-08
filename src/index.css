@@ -2891,6 +2891,31 @@ button, a, [role="button"] {
 .at-file-remove { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mut); cursor: pointer; }
 .at-file-remove:hover { color: #e0443f; border-color: rgba(224,68,63,.4); }
 .at-file-remove svg { width: 13px; height: 13px; }
+.at-file-view { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mut); cursor: pointer; }
+.at-file-view:hover { color: var(--gold); border-color: rgba(214,173,102,.45); }
+.at-file-view svg { width: 13px; height: 13px; }
+
+/* In-app preview for invoices and reports */
+.at-view { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; background: rgba(8,9,12,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.at-view-dialog { width: min(920px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px; }
+.at-view-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.at-view-icon { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: var(--gold); background: rgba(214,173,102,.12); }
+.at-view-icon svg { width: 15px; height: 15px; }
+.at-view-title { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.at-view-open, .at-view-close { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mut); cursor: pointer; }
+.at-view-open:hover, .at-view-close:hover { color: var(--gold); border-color: rgba(214,173,102,.45); }
+.at-view-open svg, .at-view-close svg { width: 14px; height: 14px; }
+.at-view-body { flex: 1; min-height: 0; overflow: auto; border-radius: 12px; background: rgba(0,0,0,.22); }
+.at-view-pdf { display: block; width: 100%; height: min(74vh, 780px); border: 0; border-radius: 12px; background: #fff; }
+.at-view-image { display: block; margin: 0 auto; width: 100%; max-width: 100%; max-height: min(74vh, 780px); object-fit: contain; border-radius: 12px; }
+.at-view-zoom { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.at-view-zoom button { width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--mut); cursor: pointer; }
+.at-view-zoom button:hover:not(:disabled) { color: var(--gold); background: rgba(214,173,102,.12); }
+.at-view-zoom button:disabled { opacity: .35; cursor: default; }
+.at-view-zoom svg { width: 14px; height: 14px; }
+.at-view-zoom .at-view-zoom-level { width: auto; min-width: 44px; padding: 0 6px; font-size: 11px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+.at-view-empty { padding: 24px; font-size: 12px; color: var(--mut); text-align: center; }
+[data-theme="light"] .at-view-body { background: rgba(23,19,10,.05); }
 .at-file-confirm { display: inline-flex; gap: 6px; flex: none; }
 .at-file-confirm button { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mut); font-size: 10.5px; font-weight: 600; cursor: pointer; }
 .at-file-confirm button.yes { color: #fff; background: #d0483f; border-color: transparent; }
@@ -2900,6 +2925,30 @@ button, a, [role="button"] {
 .at-specs { width: 100%; margin-top: 12px; padding: 12px 14px; resize: vertical; border-radius: 12px; font-family: inherit; font-size: 13px; line-height: 1.55; color: var(--ink); background: var(--glass); border: 1px solid var(--glass-border); }
 .at-specs:focus { outline: none; border-color: rgba(214,173,102,.55); box-shadow: 0 0 0 3px rgba(214,173,102,.14); }
 
+/* ===== Auto Trader comments ===== */
+.at-comments { margin-top: 12px; display: grid; gap: 10px; max-height: 340px; overflow-y: auto; }
+.at-comments-empty { margin-top: 12px; padding: 14px; border-radius: 12px; border: 1px dashed var(--glass-border); font-size: 12px; color: var(--mut); text-align: center; }
+.at-comment { display: flex; gap: 9px; min-width: 0; }
+.at-comment-avatar { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 10.5px; font-weight: 700; color: var(--gold-light); background: rgba(214,173,102,.14); border: 1px solid rgba(214,173,102,.3); }
+.at-comment-body { min-width: 0; flex: 1; padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+.at-comment-head { display: flex; align-items: center; gap: 8px; }
+.at-comment-head b { font-size: 12px; font-weight: 650; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.at-comment-head > span { flex: none; font-size: 10.5px; color: var(--mut); }
+.at-comment-remove { margin-left: auto; flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mut); cursor: pointer; }
+.at-comment-remove:hover { color: #e0443f; border-color: rgba(224,68,63,.4); }
+.at-comment-remove svg { width: 11px; height: 11px; }
+.at-comment-text { margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.at-comment-form { margin-top: 12px; display: flex; align-items: flex-end; gap: 8px; }
+.at-comment-form .at-specs { margin-top: 0; flex: 1; min-height: 54px; }
+.at-comments-error { margin-top: 8px; font-size: 11.5px; color: #ff8a7a; }
+[data-theme="light"] .at-comment-body { background: rgba(23,19,10,.03); }
+
+/* ===== Top bar refresh ===== */
+.km-topbar-refresh { cursor: pointer; padding: 0; justify-content: center; }
+.km-topbar-refresh svg { transition: transform .25s ease; }
+.km-topbar-refresh.is-spinning svg { animation: kmRefreshSpin .7s linear infinite; }
+@keyframes kmRefreshSpin { to { transform: rotate(360deg); } }
+
 @media (max-width: 640px) {
   /* Section headers: title gets the full first row, actions sit underneath */
   .at-section-head { flex-wrap: wrap; row-gap: 10px; }
@@ -2908,5 +2957,7 @@ button, a, [role="button"] {
   .at-head { flex-direction: column; align-items: stretch; gap: 10px; }
   .at-head-main { flex: none; }
   .at-head-actions { justify-content: space-between; }
+  .at-comment-form { flex-direction: column; align-items: stretch; }
+  .at-comment-form .at-add { align-self: flex-end; }
 }
 

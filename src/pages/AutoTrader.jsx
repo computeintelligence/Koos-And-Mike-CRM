@@ -5,6 +5,7 @@ import { useToast } from "@/components/ui/use-toast";
 import GlassCard from "@/components/premium/GlassCard";
 import EmptyState from "@/components/premium/EmptyState";
 import FileSection from "@/components/autotrader/FileSection";
+import CommentSection from "@/components/autotrader/CommentSection";
 import {
   AUTOTRADER_MAX_BYTES,
   autotraderSignedUrls,
@@ -556,6 +557,8 @@ export default function AutoTrader() {
                   placeholder="e.g. 2.8 GD-6 4x4, 6-speed manual, 120 000 km, full service history…"
                 />
               </GlassCard>
+
+              <CommentSection uploadId={selected.id} />
             </>
           )}
         </div>

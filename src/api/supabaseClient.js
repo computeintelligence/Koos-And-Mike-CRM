@@ -24,12 +24,14 @@ const TABLES = {
   WhatsAppMessage: 'whatsapp_messages',
   WhatsAppCall: 'whatsapp_calls',
   AutoTraderUpload: 'autotrader_uploads',
+  AutoTraderComment: 'autotrader_comments',
   SocialPost: 'social_posts',
   SocialIntegration: 'social_integrations',
   SocialAnalytics: 'social_analytics',
   PushSubscription: 'push_subscriptions',
   Notification: 'notifications',
   User: 'profiles',
+  AuditLog: 'audit_log',
 };
 
 const unwrap = ({ data, error }) => {
@@ -84,6 +86,29 @@ const entity = (table) => ({
     const rows = unwrap(await withOrder(q, sort).range(skip, skip + limit - 1));
     return rows || [];
   },
+  // Paged list with equality filters plus one free-text term, and the total
+  // number of matching rows so a paginated table can show its page count.
+  async search({ term, match = {}, notNull = [], exclude = {}, sort, limit = 50, skip = 0 } = {}) {
+    let q = supabase.from(table).select('*', { count: 'exact' });
+    for (const [key, value] of Object.entries(match || {})) {
+      if (value === undefined || value === null || value === '') continue;
+      q = q.eq(key, value);
+    }
+    for (const column of notNull) {
+      q = q.not(column, 'is', null);
+    }
+    for (const [key, values] of Object.entries(exclude || {})) {
+      if (!values?.length) continue;
+      q = q.not(key, 'in', `(${values.map((value) => `"${value}"`).join(',')})`);
+    }
+    const safe = (term || '').replace(/[(),]/g, ' ').trim();
+    if (safe) {
+      q = q.or(['actor_email', 'record_label', 'table_name', 'record_id'].map((c) => `${c}.ilike.%${safe}%`).join(','));
+    }
+    const { data, error, count } = await withOrder(q, sort).range(skip, skip + limit - 1);
+    if (error) throw error;
+    return { rows: data || [], count: count || 0 };
+  },
   async get(id) {
     const rows = unwrap(await supabase.from(table).select('*').eq('id', id).limit(1));
     if (!rows || rows.length === 0) throw new Error(`${table} record not found`);
@@ -112,6 +137,11 @@ const entity = (table) => ({
   async delete(id) {
     unwrap(await supabase.from(table).delete().eq('id', id));
     return { id };
+  },
+  async deleteMany(ids) {
+    if (!ids?.length) return 0;
+    unwrap(await supabase.from(table).delete().in('id', ids));
+    return ids.length;
   },
   subscribe(callback) {
     const channel = supabase

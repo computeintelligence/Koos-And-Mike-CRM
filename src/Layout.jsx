@@ -4,7 +4,7 @@ import { createPageUrl } from "./utils";
 import {
   LayoutGrid, Users, CheckSquare, Share2,
   LogOut, RefreshCcw, Search, BarChart3,
-  ShieldCheck, Megaphone, MessageCircle, Plug, Warehouse, UploadCloud
+  ShieldCheck, Megaphone, MessageCircle, Plug, Warehouse, UploadCloud, History
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { api } from "@/api/supabaseClient";
@@ -20,6 +20,8 @@ export default function Layout({ children, currentPageName }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [newLeadsCount, setNewLeadsCount] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
   const isChildRoute = !TOP_LEVEL_PAGES.includes(currentPageName);
@@ -50,10 +52,19 @@ export default function Layout({ children, currentPageName }) {
     { name: "Auto Trader", path: "/AutoTrader", icon: UploadCloud },
     { name: "Performance Monitor", path: "/AdminPerformance", icon: BarChart3 },
     { name: "Sales Portals", path: "/SalesPortal", icon: ShieldCheck },
+    { name: "Audit Log", path: "/AuditLog", icon: History },
     { name: "Integrations", path: "/Integrations", icon: Plug },
   ];
 
   const handleLogout = () => api.auth.logout();
+
+  // Remounts the current page so it fetches the latest data again, without a
+  // full browser reload.
+  const handleRefresh = () => {
+    setRefreshing(true);
+    setRefreshKey((key) => key + 1);
+    window.setTimeout(() => setRefreshing(false), 600);
+  };
 
   const firstName = user?.full_name?.split(" ")[0] || user?.email?.split("@")[0] || "?";
   const initials = user?.full_name
@@ -155,7 +166,7 @@ export default function Layout({ children, currentPageName }) {
       </aside>
 
       {/* ===== Main content ===== */}
-      <main className="km-content" key={location.pathname} data-page-content>
+      <main className="km-content" key={`${location.pathname}-${refreshKey}`} data-page-content>
         {/* Top bar */}
         <div className="km-topbar">
           <div className="km-topbar-brand">
@@ -172,6 +183,16 @@ export default function Layout({ children, currentPageName }) {
               <Search style={{ width: 16, height: 16, strokeWidth: 1.6 }} />
               <span>Search…</span>
             </div>
+            <button
+              type="button"
+              className={`km-pill km-topbar-refresh ${refreshing ? "is-spinning" : ""}`}
+              onClick={handleRefresh}
+              title="Refresh data"
+              aria-label="Refresh data"
+              aria-busy={refreshing}
+            >
+              <RefreshCcw style={{ width: 16, height: 16, strokeWidth: 1.7 }} />
+            </button>
             <NotificationsBell />
             <div className="km-pill km-topbar-avatar">
               <Avatar name={user?.full_name || user?.email || "?"} size={28} />

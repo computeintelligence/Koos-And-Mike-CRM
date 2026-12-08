@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { Download, FileText, Image as ImageIcon, Loader2, Plus, Trash2, UploadCloud } from "lucide-react";
+import { Download, Eye, FileText, Image as ImageIcon, Loader2, Plus, Trash2, UploadCloud } from "lucide-react";
 import GlassCard from "@/components/premium/GlassCard";
+import FilePreview from "@/components/autotrader/FilePreview";
 import { formatFileSize } from "@/lib/autotraderFiles";
 
 // One upload slot: edited photos render as a thumbnail grid, invoices and
@@ -20,6 +21,7 @@ export default function FileSection({
 }) {
   const inputRef = useRef(null);
   const [pending, setPending] = useState(null);
+  const [preview, setPreview] = useState(null);
   const pick = () => inputRef.current?.click();
   const acceptFiles = (list) => {
     const picked = Array.from(list || []);
@@ -113,14 +115,25 @@ export default function FileSection({
                   <button type="button" onClick={() => setPending(null)}>Keep</button>
                 </div>
               ) : (
-                <button type="button" className="at-file-remove" onClick={() => setPending(file.path)} aria-label={`Remove ${file.name}`}>
-                  <Trash2 />
-                </button>
+                <>
+                  <button type="button" className="at-file-view" onClick={() => setPreview(file)} aria-label={`View ${file.name}`} title="View">
+                    <Eye />
+                  </button>
+                  <button type="button" className="at-file-remove" onClick={() => setPending(file.path)} aria-label={`Remove ${file.name}`} title="Remove">
+                    <Trash2 />
+                  </button>
+                </>
               )}
             </div>
           ))}
         </div>
       )}
+
+      <FilePreview
+        file={preview}
+        url={preview ? urls[preview.path] : undefined}
+        onClose={() => setPreview(null)}
+      />
     </GlassCard>
   );
 }
