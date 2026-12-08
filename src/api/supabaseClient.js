@@ -134,6 +134,15 @@ const entity = (table) => ({
   async update(id, data) {
     return unwrap(await supabase.from(table).update(data).eq('id', id).select().single());
   },
+  // Updates every matching row in one request; null means "is null".
+  async updateWhere(query = {}, data = {}) {
+    let q = supabase.from(table).update(data);
+    for (const [key, value] of Object.entries(query || {})) {
+      if (value === undefined) continue;
+      q = value === null ? q.is(key, null) : q.eq(key, value);
+    }
+    return unwrap(await q.select());
+  },
   async delete(id) {
     unwrap(await supabase.from(table).delete().eq('id', id));
     return { id };

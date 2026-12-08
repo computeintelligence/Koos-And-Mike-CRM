@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Download, Eye, FileText, Image as ImageIcon, Loader2, Plus, Trash2, UploadCloud } from "lucide-react";
+import { Download, Eye, FileText, Image as ImageIcon, Loader2, Plus, Trash2, UploadCloud, ZoomIn } from "lucide-react";
 import GlassCard from "@/components/premium/GlassCard";
 import FilePreview from "@/components/autotrader/FilePreview";
 import { formatFileSize } from "@/lib/autotraderFiles";
@@ -77,11 +77,14 @@ export default function FileSection({
         <div className="at-photos">
           {files.map((file) => (
             <div key={file.path} className="at-photo">
-              {urls[file.thumb] || urls[file.path] ? (
-                <img src={urls[file.thumb] || urls[file.path]} alt={file.name} loading="lazy" decoding="async" />
-              ) : (
-                <div className="at-photo-empty"><ImageIcon /></div>
-              )}
+              <button type="button" className="at-photo-open" onClick={() => setPreview(file)} aria-label={`Preview ${file.name}`} title="Click to preview">
+                {urls[file.thumb] || urls[file.path] ? (
+                  <img src={urls[file.thumb] || urls[file.path]} alt={file.name} loading="lazy" decoding="async" />
+                ) : (
+                  <div className="at-photo-empty"><ImageIcon /></div>
+                )}
+                <span className="at-photo-zoom" aria-hidden="true"><ZoomIn /></span>
+              </button>
               {pending === file.path ? (
                 <div className="at-photo-confirm">
                   <button type="button" className="yes" onClick={() => remove(file)}>Remove</button>
