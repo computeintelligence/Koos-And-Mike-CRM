@@ -97,10 +97,13 @@ export default function NotificationsBell() {
 
   const markAll = async () => {
     const stamp = new Date().toISOString();
-    const pending = items.filter((item) => !item.read_at);
     setItems((prev) => prev.map((item) => (item.read_at ? item : { ...item, read_at: stamp })));
     setUnread(0);
-    await Promise.all(pending.map((item) => api.entities.Notification.update(item.id, { read_at: stamp }).catch(() => {})));
+    // Clears every unread row, not only the ones loaded in the panel: older
+    // notifications outside the list would otherwise stay unread and bring the
+    // badge back the next time the bell loads.
+    await api.entities.Notification.updateWhere({ read_at: null }, { read_at: stamp }).catch(() => {});
+    refreshCount();
   };
 
   return (

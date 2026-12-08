@@ -113,6 +113,7 @@ export default function SocialPosts() {
   };
 
   const deletePost = async (id) => {
+    if (!window.confirm("Delete this post?")) return;
     await api.entities.SocialPost.delete(id);
     if (editing?.id === id) setEditing(null);
     loadPosts();
