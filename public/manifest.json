@@ -9,12 +9,12 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://xiqwiiwyjuwrfdezvnoi.supabase.co/storage/v1/object/public/app-assets/km-logo.png",
+      "src": "/km-logo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://xiqwiiwyjuwrfdezvnoi.supabase.co/storage/v1/object/public/app-assets/km-logo.png",
+      "src": "/km-logo.png",
       "sizes": "512x512",
       "type": "image/png"
     }

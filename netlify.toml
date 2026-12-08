@@ -4,15 +4,24 @@
 # (Project configuration > Environment variables):
 #   VITE_SUPABASE_URL               Supabase project URL
 #   VITE_SUPABASE_PUBLISHABLE_KEY   Supabase publishable key (sb_publishable_…)
+#   CALLBACK_URL                    Optional. Public WhatsApp webhook URL used by
+#                                   the /api/whatsapp/webhook proxy below.
 #
-# Both values are public by design: they are shipped to the browser and access
-# is enforced by Supabase Row Level Security. Do NOT mark them as
+# Both VITE_ values are public by design: they are shipped to the browser and
+# access is enforced by Supabase Row Level Security. Do NOT mark them as
 # "Contains secret values" in Netlify — the built site must contain them, so a
-# secret flag makes Netlify's secret scanner fail every deploy.
+# secret flag makes Netlify's secret scanner fail every deploy. (The scanner
+# looks for the plaintext, base64 and URI-encoded forms of every secret value in
+# all repository and build files, so a value that must be published cannot be
+# flagged as a secret.)
 #
 # Never put a private value (service role key, API tokens, passwords) in a
 # VITE_ variable or anywhere in this repository: everything with a VITE_ prefix
 # is inlined into the public JavaScript bundle.
+#
+# No secret value is written into this file. The webhook proxy below resolves
+# its upstream from the environment at runtime, so a deploy never carries a
+# secret in a config file.
 #
 # The legacy Supabase anon key is a JWT, and deploy-time scanners flag any JWT
 # found in the build output. The app therefore uses the publishable key
@@ -37,15 +46,14 @@
   # file. If a deploy still reports an exposed secret, create these two keys
   # there with the same values.
 
-# WhatsApp Cloud API webhook. Meta needs a public HTTPS endpoint, and the handler
-# is the Supabase Edge Function `supabase/functions/whatsappWebhook`. This proxies
-# the app-domain URL to it, so the Callback URL configured in Meta stays stable:
-#   https://koos-and-mike-crm.netlify.app/api/whatsapp/webhook
-# netlify.toml cannot interpolate environment variables, so the project URL is
-# written out here; it is the same public URL the frontend already ships.
+# WhatsApp Cloud API webhook. Meta needs a public HTTPS endpoint; this keeps the
+# app-domain URL stable and forwards to the Supabase edge function
+# `supabase/functions/whatsappWebhook`. The upstream address comes from the
+# environment (CALLBACK_URL, or VITE_SUPABASE_URL + the function path) so the
+# repository holds no secret value.
 [[redirects]]
   from = "/api/whatsapp/webhook"
-  to = "https://xiqwiiwyjuwrfdezvnoi.supabase.co/functions/v1/whatsappWebhook"
+  to = "/.netlify/functions/whatsapp-webhook"
   status = 200
   force = true
 
