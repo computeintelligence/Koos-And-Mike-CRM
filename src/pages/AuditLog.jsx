@@ -147,6 +147,7 @@ export default function AuditLog() {
   }, [isAdmin]);
 
   const removeEntry = async (id) => {
+    if (!window.confirm("Delete this log entry?")) return;
     setDeletingId(id);
     setError("");
     try {

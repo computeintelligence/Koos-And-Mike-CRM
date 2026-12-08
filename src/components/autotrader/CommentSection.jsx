@@ -66,6 +66,7 @@ export default function CommentSection({ uploadId }) {
   };
 
   const removeComment = async (comment) => {
+    if (!window.confirm("Delete this comment?")) return;
     setError("");
     try {
       await api.entities.AutoTraderComment.delete(comment.id);

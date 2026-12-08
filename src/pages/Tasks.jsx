@@ -60,7 +60,11 @@ export default function Tasks() {
     setTasks((current) => current.map((item) => (item.id === task.id ? { ...item, completed } : item)));
     await api.entities.DailyTask.update(task.id, { completed });
   };
-  const deleteTask = async (id) => { await api.entities.DailyTask.delete(id); loadTasks(); };
+  const deleteTask = async (id) => {
+    if (!window.confirm("Delete this task?")) return;
+    await api.entities.DailyTask.delete(id);
+    loadTasks();
+  };
   const navigateDate = (d) => setSelectedDate(moment(selectedDate).add(d, "days").format("YYYY-MM-DD"));
 
   const checklistDone = DAILY_CHECKLIST.reduce((count, { group, items }) =>
