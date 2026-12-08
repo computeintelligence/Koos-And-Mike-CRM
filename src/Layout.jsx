@@ -20,6 +20,7 @@ export default function Layout({ children, currentPageName }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [newLeadsCount, setNewLeadsCount] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const isChildRoute = !TOP_LEVEL_PAGES.includes(currentPageName);
@@ -54,6 +55,12 @@ export default function Layout({ children, currentPageName }) {
   ];
 
   const handleLogout = () => api.auth.logout();
+
+  // Reloads the page so every list on it is fetched again.
+  const handleRefresh = () => {
+    setRefreshing(true);
+    window.location.reload();
+  };
 
   const firstName = user?.full_name?.split(" ")[0] || user?.email?.split("@")[0] || "?";
   const initials = user?.full_name
@@ -172,6 +179,16 @@ export default function Layout({ children, currentPageName }) {
               <Search style={{ width: 16, height: 16, strokeWidth: 1.6 }} />
               <span>Search…</span>
             </div>
+            <button
+              type="button"
+              className={`km-pill km-topbar-refresh ${refreshing ? "is-spinning" : ""}`}
+              onClick={handleRefresh}
+              title="Refresh page"
+              aria-label="Refresh page"
+              aria-busy={refreshing}
+            >
+              <RefreshCcw style={{ width: 16, height: 16, strokeWidth: 1.7 }} />
+            </button>
             <NotificationsBell />
             <div className="km-pill km-topbar-avatar">
               <Avatar name={user?.full_name || user?.email || "?"} size={28} />

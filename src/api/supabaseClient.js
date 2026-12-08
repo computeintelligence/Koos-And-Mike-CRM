@@ -24,6 +24,7 @@ const TABLES = {
   WhatsAppMessage: 'whatsapp_messages',
   WhatsAppCall: 'whatsapp_calls',
   AutoTraderUpload: 'autotrader_uploads',
+  AutoTraderComment: 'autotrader_comments',
   SocialPost: 'social_posts',
   SocialIntegration: 'social_integrations',
   SocialAnalytics: 'social_analytics',
