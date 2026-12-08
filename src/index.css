@@ -2891,6 +2891,25 @@ button, a, [role="button"] {
 .at-file-remove { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mut); cursor: pointer; }
 .at-file-remove:hover { color: #e0443f; border-color: rgba(224,68,63,.4); }
 .at-file-remove svg { width: 13px; height: 13px; }
+.at-file-view { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mut); cursor: pointer; }
+.at-file-view:hover { color: var(--gold); border-color: rgba(214,173,102,.45); }
+.at-file-view svg { width: 13px; height: 13px; }
+
+/* In-app preview for invoices and reports */
+.at-view { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; background: rgba(8,9,12,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.at-view-dialog { width: min(920px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px; }
+.at-view-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.at-view-icon { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: var(--gold); background: rgba(214,173,102,.12); }
+.at-view-icon svg { width: 15px; height: 15px; }
+.at-view-title { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.at-view-open, .at-view-close { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mut); cursor: pointer; }
+.at-view-open:hover, .at-view-close:hover { color: var(--gold); border-color: rgba(214,173,102,.45); }
+.at-view-open svg, .at-view-close svg { width: 14px; height: 14px; }
+.at-view-body { flex: 1; min-height: 0; display: grid; place-items: center; overflow: auto; border-radius: 12px; background: rgba(0,0,0,.22); }
+.at-view-pdf { width: 100%; height: min(74vh, 780px); border: 0; border-radius: 12px; background: #fff; }
+.at-view-image { max-width: 100%; max-height: min(74vh, 780px); display: block; object-fit: contain; border-radius: 12px; }
+.at-view-empty { padding: 24px; font-size: 12px; color: var(--mut); }
+[data-theme="light"] .at-view-body { background: rgba(23,19,10,.05); }
 .at-file-confirm { display: inline-flex; gap: 6px; flex: none; }
 .at-file-confirm button { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mut); font-size: 10.5px; font-weight: 600; cursor: pointer; }
 .at-file-confirm button.yes { color: #fff; background: #d0483f; border-color: transparent; }

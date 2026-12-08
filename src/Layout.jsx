@@ -21,6 +21,7 @@ export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(null);
   const [newLeadsCount, setNewLeadsCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
   const isChildRoute = !TOP_LEVEL_PAGES.includes(currentPageName);
@@ -57,10 +58,12 @@ export default function Layout({ children, currentPageName }) {
 
   const handleLogout = () => api.auth.logout();
 
-  // Reloads the page so every list on it is fetched again.
+  // Remounts the current page so it fetches the latest data again, without a
+  // full browser reload.
   const handleRefresh = () => {
     setRefreshing(true);
-    window.location.reload();
+    setRefreshKey((key) => key + 1);
+    window.setTimeout(() => setRefreshing(false), 600);
   };
 
   const firstName = user?.full_name?.split(" ")[0] || user?.email?.split("@")[0] || "?";
@@ -163,7 +166,7 @@ export default function Layout({ children, currentPageName }) {
       </aside>
 
       {/* ===== Main content ===== */}
-      <main className="km-content" key={location.pathname} data-page-content>
+      <main className="km-content" key={`${location.pathname}-${refreshKey}`} data-page-content>
         {/* Top bar */}
         <div className="km-topbar">
           <div className="km-topbar-brand">
@@ -184,8 +187,8 @@ export default function Layout({ children, currentPageName }) {
               type="button"
               className={`km-pill km-topbar-refresh ${refreshing ? "is-spinning" : ""}`}
               onClick={handleRefresh}
-              title="Refresh page"
-              aria-label="Refresh page"
+              title="Refresh data"
+              aria-label="Refresh data"
               aria-busy={refreshing}
             >
               <RefreshCcw style={{ width: 16, height: 16, strokeWidth: 1.7 }} />
