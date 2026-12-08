@@ -4,7 +4,7 @@ import { createPageUrl } from "./utils";
 import {
   LayoutGrid, Users, CheckSquare, Share2,
   LogOut, RefreshCcw, Search, BarChart3,
-  ShieldCheck, Megaphone, MessageCircle, Plug, Warehouse, UploadCloud
+  ShieldCheck, Megaphone, MessageCircle, Plug, Warehouse, UploadCloud, History
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { api } from "@/api/supabaseClient";
@@ -51,6 +51,7 @@ export default function Layout({ children, currentPageName }) {
     { name: "Auto Trader", path: "/AutoTrader", icon: UploadCloud },
     { name: "Performance Monitor", path: "/AdminPerformance", icon: BarChart3 },
     { name: "Sales Portals", path: "/SalesPortal", icon: ShieldCheck },
+    { name: "Audit Log", path: "/AuditLog", icon: History },
     { name: "Integrations", path: "/Integrations", icon: Plug },
   ];
 

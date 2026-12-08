@@ -56,6 +56,7 @@ import Integrations from './pages/Integrations';
 import TradeIns from './pages/TradeIns';
 import CarRequests from './pages/CarRequests';
 import WhatsApp from './pages/WhatsApp';
+import AuditLog from './pages/AuditLog';
 import __Layout from './Layout.jsx';
 
 
@@ -69,6 +70,7 @@ export const PAGES = {
     "TradeIns": TradeIns,
     "CarRequests": CarRequests,
     "WhatsApp": WhatsApp,
+    "AuditLog": AuditLog,
 }
 
 export const pagesConfig = {
