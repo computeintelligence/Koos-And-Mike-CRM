@@ -1,5 +1,17 @@
 import { db, json, serve } from "../_shared/supabase.ts";
 
+// Consultants who have left the dealership. They are excluded from automatic
+// assignment even if a row for them is ever added back to the consultants
+// table, so no new lead is ever handed to them.
+const RETIRED_CONSULTANTS = ["jaco", "vuyo", "marius"];
+
+const isRetired = (name: string) => {
+  const normalized = (name || "").trim().toLowerCase();
+  return RETIRED_CONSULTANTS.some(
+    (retired) => normalized === retired || normalized.startsWith(`${retired} `),
+  );
+};
+
 serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
@@ -19,7 +31,7 @@ serve(async (req) => {
       return json({ message: "Lead already assigned", leadId });
     }
 
-    const { data: consultants, error: consultantError } = await client
+    const { data: activeConsultants, error: consultantError } = await client
       .from("consultants")
       .select("id, name")
       .eq("active", true)
@@ -28,7 +40,9 @@ serve(async (req) => {
       .order("created_date", { ascending: false })
       .limit(100);
     if (consultantError) throw consultantError;
-    if (!consultants || consultants.length === 0) {
+
+    const consultants = (activeConsultants ?? []).filter((c) => !isRetired(c.name));
+    if (consultants.length === 0) {
       return json({ message: "No available consultants", leadId });
     }
 

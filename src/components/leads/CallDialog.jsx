@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Phone, CheckCircle2, XCircle } from "lucide-react";
 import moment from "moment";
 
-const CONSULTANTS = ["Jaco", "Vuyo", "Marius", "Leandri", "Koos", "Call Center"];
+const CONSULTANTS = ["Bongani", "Leandri", "Koos", "Call Center"];
 const PIPELINE_STAGES = [
   "Initial Contact", "Engaged", "Test Drive Booked", "Test Drive Done",
   "With Sales Department", "With Finance", "Application Submitted",

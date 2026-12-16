@@ -24,7 +24,7 @@ const PIPELINE_STAGES = [
   "Deal Closed - Not Buying",
   "Application Failed"
 ];
-const CONSULTANTS = ["Jaco", "Vuyo", "Marius", "Leandri", "Koos", "Call Center"];
+const CONSULTANTS = ["Bongani", "Leandri", "Koos", "Call Center"];
 
 const CLOSED_STAGES = ["Deal Closed - Sold", "Deal Closed - Not Buying", "Application Failed"];
 

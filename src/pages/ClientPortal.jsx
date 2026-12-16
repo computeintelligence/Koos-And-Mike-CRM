@@ -11,10 +11,8 @@ import ClientVehicleCard from "@/components/client/ClientVehicleCard";
 const TEAM = [
   { name: "Koos", phone: "069 007 4746", wa: "27690074746" },
   { name: "Heino", phone: "078 965 7049", wa: "27789657049" },
-  { name: "Jaco", phone: "072 262 9234", wa: "27722629234" },
   { name: "Leandri", phone: "083 422 8153", wa: "27834228153" },
-  { name: "Vuyo", phone: "087 894 3405", wa: "27878943405" },
-  { name: "Marius", phone: "079 519 7826", wa: "27795197826" },
+  { name: "Bongani", phone: "061 521 8921", wa: "27615218921" },
 ];
 
 const REVIEWS = [

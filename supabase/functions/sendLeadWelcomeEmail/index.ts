@@ -80,16 +80,8 @@ serve(async (req) => {
                   <td style="padding:10px 16px;font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.8px;" colspan="2">Sales</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 16px;font-size:14px;color:#222;">Jaco</td>
-                  <td style="padding:8px 16px;font-size:14px;color:#555;">072 262 9234</td>
-                </tr>
-                <tr style="background:#f4f4f4;">
-                  <td style="padding:8px 16px;font-size:14px;color:#222;">Marius Strydom</td>
-                  <td style="padding:8px 16px;font-size:14px;color:#555;">079 519 7826</td>
-                </tr>
-                <tr>
-                  <td style="padding:8px 16px;font-size:14px;color:#222;">Vuyo</td>
-                  <td style="padding:8px 16px;font-size:14px;color:#555;">067 799 9578</td>
+                  <td style="padding:8px 16px;font-size:14px;color:#222;">Bongani</td>
+                  <td style="padding:8px 16px;font-size:14px;color:#555;">061 521 8921</td>
                 </tr>
 
                 <tr style="background:#f0f0f0;">
