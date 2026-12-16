@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import moment from "moment";
 
-const CONSULTANTS = ["Koos", "Jaco", "Vuyo", "Marius", "Leandri"];
+const CONSULTANTS = ["Koos", "Bongani", "Leandri"];
 
 export default function WhatsAppDialog({ lead, open, onClose, onSaved }) {
   const [consultant, setConsultant] = useState("");
@@ -15,35 +15,52 @@ export default function WhatsAppDialog({ lead, open, onClose, onSaved }) {
     `Hi ${lead?.lead_name || "there"}, this is Koos & Mike Cars. I'm reaching out regarding your enquiry about the ${lead?.car_interested || "vehicle"}. How can I assist you?`
   );
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [sent, setSent] = useState(false);
 
   const handleSend = async () => {
-    if (!consultant) return;
+    if (!consultant || !message.trim()) return;
     setSaving(true);
+    setError("");
 
-    const encodedMsg = encodeURIComponent(message);
+    try {
+      // Sent from the business WhatsApp number (whatsappSend), not from a
+      // personal phone through wa.me — so it really goes out from the app.
+      const { data } = await api.functions.invoke("whatsappSend", {
+        to: lead.phone,
+        lead_id: lead.id,
+        text: message,
+      });
+      const result = data?.results?.[0];
+      if (!result?.ok) throw new Error(result?.error || "Could not send the WhatsApp message");
 
-    // Log the WhatsApp message as a follow-up
-    await api.entities.LeadFollowUp.create({
-      lead_id: lead.id,
-      lead_name: lead.lead_name,
-      update_date: moment().format("YYYY-MM-DD"),
-      contact_method: "WhatsApp Messaged",
-      lead_response: "No Response",
-      pipeline_stage: "Initial Contact",
-      reported_by: consultant,
-      notes: `[WhatsApp sent at ${moment().format("HH:mm DD MMM YYYY")} by ${consultant}]\n\n${message}`
-    });
+      // Log the WhatsApp message as a follow-up
+      await api.entities.LeadFollowUp.create({
+        lead_id: lead.id,
+        lead_name: lead.lead_name,
+        update_date: moment().format("YYYY-MM-DD"),
+        contact_method: "WhatsApp Messaged",
+        lead_response: "No Response",
+        pipeline_stage: "Initial Contact",
+        reported_by: consultant,
+        notes: `[WhatsApp sent at ${moment().format("HH:mm DD MMM YYYY")} by ${consultant}]\n\n${message}`
+      });
 
-    // Open WhatsApp to the LEAD's number
-    const leadPhone = (lead.phone || "").replace(/\D/g, ""); // strip all non-digits
-    const leadNumber = leadPhone.startsWith("27") ? leadPhone
-      : leadPhone.startsWith("0") ? "27" + leadPhone.slice(1)
-      : "27" + leadPhone;
-    window.open(`https://wa.me/${leadNumber}?text=${encodedMsg}`, "_blank");
-
-    setSaving(false);
-    onSaved();
-    onClose();
+      if (result.mode === "template") {
+        // Outside WhatsApp's 24-hour window free-form text is not allowed, so
+        // the approved welcome template went out instead of this message.
+        setNotice("Sent — but WhatsApp only allows free-form messages within 24 hours of the customer's last message, so the approved welcome template was delivered instead of your text.");
+        setSent(true);
+      } else {
+        onSaved();
+        onClose();
+      }
+    } catch (err) {
+      setError(err.message || "Could not send the WhatsApp message");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -58,7 +75,7 @@ export default function WhatsAppDialog({ lead, open, onClose, onSaved }) {
 
         <div className="space-y-4">
           <p className="text-gray-500 text-xs">
-            Send from a consultant's number. The message will be logged in the follow-up history visible to the whole team.
+            Sends from the Koos &amp; Mike WhatsApp number. The message will be logged in the follow-up history visible to the whole team.
           </p>
 
           <div>
@@ -91,17 +108,33 @@ export default function WhatsAppDialog({ lead, open, onClose, onSaved }) {
             <p className="text-gray-900 font-bold text-sm mt-0.5">{lead?.phone}</p>
           </div>
 
-          <Button
-            onClick={handleSend}
-            disabled={saving || !consultant || !message.trim()}
-            className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold"
-          >
-            {saving ? "Logging & Opening..." : "Send WhatsApp & Log"}
-          </Button>
+          {error && (
+            <p className="text-xs text-red-600">{error}</p>
+          )}
 
-          <Button variant="ghost" onClick={onClose} className="w-full text-gray-400 text-xs">
-            Cancel
-          </Button>
+          {notice && (
+            <p className="text-xs text-amber-700">{notice}</p>
+          )}
+
+          {sent ? (
+            <Button onClick={onClose} className="w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold">
+              Close
+            </Button>
+          ) : (
+            <Button
+              onClick={handleSend}
+              disabled={saving || !consultant || !message.trim()}
+              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold"
+            >
+              {saving ? "Sending..." : "Send WhatsApp & Log"}
+            </Button>
+          )}
+
+          {!sent && (
+            <Button variant="ghost" onClick={onClose} className="w-full text-gray-400 text-xs">
+              Cancel
+            </Button>
+          )}
         </div>
       </DialogContent>
     </Dialog>
